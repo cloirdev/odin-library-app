@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1 {
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #141414;
+  color: #f9f9f9;
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+#add-to-library {
+  width: 120px;
+  height: 50px;
+  padding: 2px;
+  background: linear-gradient(25deg, gray, darkslategray);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 20px;
+  border: none;
+}
+
+dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(241, 230, 230),
+    rgb(190, 255, 255)
+  );
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+input {
+  padding: 0.2rem;
+}
+
+#book-container {
+  display: grid;
+  width: 100vw;
+  min-height: fit-content;
+  padding: 20px;
+  justify-content: center;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+#book {
+  background: linear-gradient(105deg, #141414, #212121);
+  width: 15vw;
+  height: 20vh;
+  display: grid;
+  position: relative;
+  border: 1px solid gray;
+  border-radius: 20px;
+  padding: 20px;
+  overflow: hidden;
+  button {
+    background: linear-gradient(to right, transparent, rgba(255, 0, 0, 0.527));
+    color: white;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    padding: 0.6rem 0;
+    border: none;
+    cursor: pointer;
+  }
+}
