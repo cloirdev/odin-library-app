@@ -1,3 +1,5 @@
+import { Book } from "./Book.js";
+
 const myLibrary = [];
 const dialog = document.querySelector("dialog");
 const addToLibraryButton = document.querySelector("#add-to-library");
@@ -5,24 +7,12 @@ const closeButton = document.querySelector("#cancel");
 const addButton = document.querySelector("#add");
 const bookForm = document.querySelector("form");
 
-function Book(title, author, pages, read) {
-  this.id = crypto.randomUUID();
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-
-  this.info = function () {
-    return `The book named ${this.title} was written by ${this.author} and has ${this.pages}.`;
-  };
-}
-
 addToLibraryButton.addEventListener("click", () => {
   dialog.showModal();
 });
 
 addButton.addEventListener("click", (e) => {
-  e.preventDefault(); // Prevent form submission
+  e.preventDefault();
 
   const title = document.querySelector("#title").value;
   const author = document.querySelector("#author").value;
@@ -63,21 +53,19 @@ function updateBookDisplay() {
     let newBook = document.createElement("div");
     newBook.id = "book";
     newBook.innerHTML = `
-    <h2>${element.title}</h2>
-    <p>${element.author}</p>
-    <p>${element.pages}</p>
+    <h2>${element._title}</h2>
+    <p>${element._author}</p>
+    <p>${element._pages}</p>
     <label>Read:
       <input type="checkbox" class="read-checkbox" ${
-        element.read ? "checked" : ""
+        element._read ? "checked" : ""
       }/>
     </label> 
     <button id="delete-button">Delete</button>
     `;
 
     const readCheckbox = newBook.querySelector(".read-checkbox");
-    readCheckbox.addEventListener("change", () => {
-      book.read = readCheckbox.checked;
-    });
+    readCheckbox.addEventListener("change", () => book.toggleRead());
 
     newBook.querySelector("#delete-button").addEventListener("click", () => {
       myLibrary.splice(index, 1);
